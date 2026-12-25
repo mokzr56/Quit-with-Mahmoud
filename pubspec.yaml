@@ -1,7 +1,7 @@
 name: quit_with_mahmoud
 description: Quit smoking with Mahmoud
 publish_to: none
-version: 1.1.0+2
+version: 1.2.0+3
 environment:
   sdk: ">=3.4.0 <4.0.0"
 dependencies:
@@ -15,7 +15,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
-  assets: [assets/cover.jpg]
+  assets: [assets/cover.jpg, assets/icon.png]
 flutter_launcher_icons:
   android: true
   ios: false

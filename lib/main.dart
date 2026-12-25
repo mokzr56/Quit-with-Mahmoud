@@ -50,6 +50,17 @@ class _AppState extends State<App> {
                 seedColor: mint, brightness: Brightness.dark)
             .copyWith(primary: mint, onPrimary: navy, surface: navy, onSurface: soft),
         scaffoldBackgroundColor: navy,
+        appBarTheme: const AppBarTheme(backgroundColor: navy, centerTitle: true, scrolledUnderElevation: 0),
+        filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(58),
+                textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)))),
+        inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: slate,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none)),
+        navigationBarTheme: const NavigationBarThemeData(backgroundColor: slate),
       ),
       home: saved == null
           ? Onboarding(widget.prefs, setLang, () => setState(() {}))
@@ -105,10 +116,11 @@ class _OnboardingState extends State<Onboarding> {
   DateTime? later;
 
   Widget field(String id, String key, String label, {bool number = true, bool required = false}) =>
-      TextFormField(
+      Padding(padding: const EdgeInsets.only(bottom: 10), child: TextFormField(
         key: ValueKey('$id.$key'),
         initialValue: products[id]![key],
         keyboardType: number ? TextInputType.number : TextInputType.text,
+        textAlign: TextAlign.start,
         decoration: InputDecoration(labelText: label),
         validator: (v) {
           if (!number) return null;
@@ -117,7 +129,7 @@ class _OnboardingState extends State<Onboarding> {
           return n == null || n < 0 ? label : null;
         },
         onChanged: (v) => products[id]![key] = v,
-      );
+      ));
 
   Future<void> pickDate() async {
     final now = DateTime.now();

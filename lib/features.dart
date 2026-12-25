@@ -62,9 +62,27 @@ const triggers = ['stress', 'coffee', 'meal', 'bored', 'work', 'social'];
 const dayGoals = [1, 3, 7, 14, 30, 40, 60, 90, 180, 365, 730, 1095, 1825];
 const moneyGoals = [500, 1000, 5000, 10000, 50000];
 
-Widget card(String title, String value) => Card(
-    color: slate,
-    child: ListTile(title: Text(title), subtitle: Text(value, style: const TextStyle(fontSize: 22, color: mint))));
+BoxDecoration panel([Color c = slate]) => BoxDecoration(
+    color: c,
+    borderRadius: BorderRadius.circular(24),
+    border: Border.all(color: Colors.white10));
+
+Widget card(String title, String value, [IconData icon = Icons.insights, Color color = mint]) => Container(
+    margin: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.all(16),
+    decoration: panel(),
+    child: Row(children: [
+      CircleAvatar(
+          radius: 24,
+          backgroundColor: color.withAlpha(40),
+          child: Icon(icon, color: color)),
+      const SizedBox(width: 14),
+      Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: const TextStyle(color: Colors.white70)),
+        Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      ])),
+    ]));
 
 class Home extends StatefulWidget {
   const Home(this.p, this.prefs, this.setLang, this.reload, {super.key});
@@ -128,15 +146,51 @@ class _HomeState extends State<Home> {
     final a = d.abs();
     String two(int n) => '$n'.padLeft(2, '0');
     final next = dayGoals.where((g) => g > longestDays(p, now));
+    final goal = next.isEmpty ? dayGoals.last : next.first;
     return [
-      card(d.isNegative ? t.startsIn : t.elapsed,
-          '${a.inDays} ${t.days}  ${two(a.inHours % 24)}:${two(a.inMinutes % 60)}:${two(a.inSeconds % 60)}'),
-      card(tr(context, 'saved'), '${amount(p, 'spend', now).floor()} ${tr(context, 'dzd')}'),
+      Container(
+        padding: const EdgeInsets.all(24),
+        margin: const EdgeInsets.only(bottom: 16),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(32),
+            gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFF16806A), slate])),
+        child: Column(children: [
+          const CircleAvatar(radius: 40, backgroundImage: AssetImage('assets/icon.png')),
+          const SizedBox(height: 12),
+          Text(d.isNegative ? t.startsIn : t.elapsed, style: const TextStyle(fontSize: 18)),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: 210,
+            height: 210,
+            child: Stack(fit: StackFit.expand, children: [
+              CircularProgressIndicator(
+                  value: d.isNegative ? 0 : (a.inSeconds / (goal * 86400)).clamp(0.0, 1.0).toDouble(),
+                  strokeWidth: 14,
+                  strokeCap: StrokeCap.round,
+                  color: mint,
+                  backgroundColor: Colors.white12),
+              Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Text('${a.inDays}', style: const TextStyle(fontSize: 72, fontWeight: FontWeight.bold, height: 1.1)),
+                Text(t.days),
+                Text('${two(a.inHours % 24)}:${two(a.inMinutes % 60)}:${two(a.inSeconds % 60)}',
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(fontSize: 22, color: mint)),
+              ]),
+            ]),
+          ),
+          const SizedBox(height: 16),
+          Text('${tr(context, 'next')}: $goal ${tr(context, 'days')}'),
+        ]),
+      ),
+      card(tr(context, 'saved'), '${amount(p, 'spend', now).floor()} ${tr(context, 'dzd')}',
+          Icons.savings, Colors.amber),
       for (final e in (p['products'] as Map).entries)
         if ((double.tryParse('${e.value['qty'] ?? ''}') ?? 0) > 0)
           card('${tr(context, 'avoided')}: ${typeName(t, '${e.key}')}',
-              '${(double.parse('${e.value['qty']}') * cleanDays(p, '${e.key}', now)).floor()} ${e.value['unit'] ?? ''}'),
-      if (next.isNotEmpty) card(tr(context, 'next'), '${next.first} ${tr(context, 'days')}'),
+              '${(double.parse('${e.value['qty']}') * cleanDays(p, '${e.key}', now)).floor()} ${e.value['unit'] ?? ''}', Icons.smoke_free, Colors.lightBlueAccent),
       const SizedBox(height: 12),
       FilledButton(
           onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Craving(add))),
@@ -187,10 +241,10 @@ class _HomeState extends State<Home> {
     final top = counts.entries.toList()..sort((a, b) => b.value - a.value);
     final total = elapsed(DateTime.parse(p['start'] as String), now).inDays;
     return [
-      card(tr(context, 'total'), '${total < 0 ? 0 : total} ${tr(context, 'days')}'),
-      card(tr(context, 'best'), '${longestDays(p, now)} ${tr(context, 'days')}'),
-      card(tr(context, 'count'), '${(p['relapses'] as List? ?? []).length}'),
-      card(tr(context, 'cravings'), '${(p['cravings'] as List? ?? []).length}'),
+      card(tr(context, 'total'), '${total < 0 ? 0 : total} ${tr(context, 'days')}', Icons.route, mint),
+      card(tr(context, 'best'), '${longestDays(p, now)} ${tr(context, 'days')}', Icons.local_fire_department, Colors.orangeAccent),
+      card(tr(context, 'count'), '${(p['relapses'] as List? ?? []).length}', Icons.replay, Colors.pinkAccent),
+      card(tr(context, 'cravings'), '${(p['cravings'] as List? ?? []).length}', Icons.air, Colors.lightBlueAccent),
       if (top.isNotEmpty) card(tr(context, 'top'), tr(context, top.first.key)),
       TextButton(
           onPressed: () async {
