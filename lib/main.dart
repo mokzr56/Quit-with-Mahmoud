@@ -1,8 +1,7 @@
-import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'journey.dart';
+import 'features.dart';
 import 'l10n/app_localizations.dart';
 
 const navy = Color(0xFF101C2C), mint = Color(0xFF66D6BD);
@@ -54,7 +53,7 @@ class _AppState extends State<App> {
       ),
       home: saved == null
           ? Onboarding(widget.prefs, setLang, () => setState(() {}))
-          : Home(jsonDecode(saved) as Map<String, dynamic>, setLang),
+          : Home(jsonDecode(saved) as Map<String, dynamic>, widget.prefs, setLang, () => setState(() {})),
     );
   }
 }
@@ -188,55 +187,3 @@ class _OnboardingState extends State<Onboarding> {
   }
 }
 
-class Home extends StatefulWidget {
-  const Home(this.profile, this.setLang, {super.key});
-  final Map<String, dynamic> profile;
-  final void Function(String) setLang;
-  @override
-  State<Home> createState() => _HomeState();
-}
-
-class _HomeState extends State<Home> {
-  late final Timer timer =
-      Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}));
-  @override
-  void initState() {
-    super.initState();
-    timer.isActive;
-  }
-
-  @override
-  void dispose() {
-    timer.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
-    final d = elapsed(DateTime.parse(widget.profile['start'] as String), DateTime.now());
-    final a = d.abs();
-    String two(int n) => '$n'.padLeft(2, '0');
-    final products = (widget.profile['products'] as Map).keys.cast<String>();
-    return Scaffold(
-      appBar: AppBar(actions: [SettingsButton(widget.setLang)]),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
-        Text(t.appTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 24),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(color: slate, borderRadius: BorderRadius.circular(24)),
-          child: Column(children: [
-            Text(d.isNegative ? t.startsIn : t.elapsed),
-            Text('${a.inDays}', style: const TextStyle(fontSize: 64, color: mint)),
-            Text(t.days),
-            Text('${two(a.inHours % 24)}:${two(a.inMinutes % 60)}:${two(a.inSeconds % 60)}',
-                textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 28)),
-          ]),
-        ),
-        const SizedBox(height: 16),
-        Wrap(spacing: 8, children: [for (final id in products) Chip(label: Text(typeName(t, id)))]),
-      ]),
-    );
-  }
-}
