@@ -1,0 +1,23 @@
+{
+ "@@locale": "en",
+ "appTitle": "Quit Smoking with Mahmoud",
+ "choose": "Choose what you use",
+ "cigarettes": "Cigarettes",
+ "shamma": "Shamma (smokeless)",
+ "hookah": "Hookah",
+ "vape": "Vape",
+ "other": "Other tobacco",
+ "years": "Years of use",
+ "months": "Extra months",
+ "qty": "Daily quantity (optional)",
+ "unit": "Unit (e.g. cigarette)",
+ "spend": "Daily spending (DZD)",
+ "startNow": "Start now",
+ "startLater": "Pick a later date",
+ "confirm": "Confirm and save",
+ "elapsed": "Time tobacco-free",
+ "startsIn": "Your journey starts in",
+ "days": "days",
+ "settings": "Settings",
+ "language": "Language"
+}

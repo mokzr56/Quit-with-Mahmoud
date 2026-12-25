@@ -1,0 +1,23 @@
+{
+ "@@locale": "fr",
+ "appTitle": "Arrêter de fumer avec Mahmoud",
+ "choose": "Choisissez ce que vous consommez",
+ "cigarettes": "Cigarettes",
+ "shamma": "Chique (chemma)",
+ "hookah": "Chicha",
+ "vape": "Cigarette électronique",
+ "other": "Autre tabac",
+ "years": "Années de consommation",
+ "months": "Mois en plus",
+ "qty": "Quantité par jour (facultatif)",
+ "unit": "Unité (ex. : cigarette)",
+ "spend": "Dépense par jour (DZD)",
+ "startNow": "Commencer maintenant",
+ "startLater": "Choisir une date",
+ "confirm": "Confirmer et enregistrer",
+ "elapsed": "Temps sans tabac",
+ "startsIn": "Votre parcours commence dans",
+ "days": "jours",
+ "settings": "Paramètres",
+ "language": "Langue"
+}
