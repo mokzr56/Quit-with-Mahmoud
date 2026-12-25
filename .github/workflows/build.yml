@@ -23,7 +23,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: {channel: stable}
       - run: flutter create --platforms=android --org com.mahmoudkhazar --project-name quit_with_mahmoud .
-      - run: rm -f test/widget_test.dart
+      - run: rm -f test/widget_test.dart analysis_options.yaml
       - run: python3 android_names.py
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
@@ -34,4 +34,3 @@ jobs:
         with:
           name: apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          
