@@ -46,6 +46,7 @@ class _AppState extends State<App> {
       // Arabic first: used when the phone language is not supported.
       supportedLocales: const [Locale('ar'), Locale('en'), Locale('fr')],
       theme: ThemeData(
+        fontFamily: 'Tajawal',
         colorScheme: ColorScheme.fromSeed(
                 seedColor: mint, brightness: Brightness.dark)
             .copyWith(primary: mint, onPrimary: navy, surface: navy, onSurface: soft),
@@ -54,7 +55,7 @@ class _AppState extends State<App> {
         filledButtonTheme: FilledButtonThemeData(
             style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(58),
-                textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                textStyle: const TextStyle(fontFamily: 'Tajawal', fontSize: 18, fontWeight: FontWeight.bold),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)))),
         inputDecorationTheme: InputDecorationTheme(
             filled: true,

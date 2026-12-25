@@ -1,7 +1,7 @@
 name: quit_with_mahmoud
 description: Quit smoking with Mahmoud
 publish_to: none
-version: 1.2.0+3
+version: 1.3.0+4
 environment:
   sdk: ">=3.4.0 <4.0.0"
 dependencies:
@@ -16,6 +16,12 @@ flutter:
   uses-material-design: true
   generate: true
   assets: [assets/cover.jpg, assets/icon.png]
+  fonts:
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
 flutter_launcher_icons:
   android: true
   ios: false
